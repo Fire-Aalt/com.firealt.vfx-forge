@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Added
+* Add `VFXTextGlyph`, `TextGlyphBaker`, and the `GlyphAtlas` asset for drawing fixed-cell glyph text in VFX Graph.
+* Add the TMP Glyph Baker window (FireAlt > TMP Glyph Baker), which bakes a TextMeshProUGUI font into a glyph atlas texture and `GlyphAtlas` asset. Available when `com.unity.ugui` is installed.
+
 ## [1.2.5] - 2026-08-10
 
 ### Fixed

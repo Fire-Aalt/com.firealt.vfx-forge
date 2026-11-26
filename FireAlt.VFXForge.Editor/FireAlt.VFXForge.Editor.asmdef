@@ -12,7 +12,9 @@
         "FireAlt.VFXForge.Authoring",
         "FireAlt.VFXForge.Data",
         "FireAlt.Core",
-        "FireAlt.Core.Editor"
+        "FireAlt.Core.Editor",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "optionalUnityReferences": [],
     "includePlatforms": [
@@ -24,6 +26,12 @@
     "precompiledReferences": [],
     "autoReferenced": false,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "",
+            "define": "UGUI"
+        }
+    ],
     "noEngineReferences": false
 }
