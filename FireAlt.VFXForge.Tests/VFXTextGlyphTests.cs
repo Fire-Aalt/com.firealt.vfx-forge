@@ -34,6 +34,18 @@ namespace FireAlt.VFXForge.Tests
         }
 
         [Test]
+        public void BakeGlyphs_Number_MatchesItsText()
+        {
+            using var numberList = new NativeList<VFXTextGlyph>(Allocator.Temp);
+            using var textList = new NativeList<VFXTextGlyph>(Allocator.Temp);
+
+            VFXTextGlyph.BakeGlyphs(AsciiRange, GlyphShifts, -12, numberList);
+            VFXTextGlyph.BakeGlyphs(AsciiRange, GlyphShifts, new FixedString32Bytes("-12"), textList);
+
+            Assert.That(numberList.AsArray().ToArray(), Is.EqualTo(textList.AsArray().ToArray()));
+        }
+
+        [Test]
         public void BakeGlyphs_Zero_AddsSingleZeroGlyph()
         {
             using var list = new NativeList<VFXTextGlyph>(Allocator.Temp);

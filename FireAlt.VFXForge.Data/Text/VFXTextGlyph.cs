@@ -9,8 +9,6 @@ namespace FireAlt.VFXForge.Data
     [VFXType(VFXTypeAttribute.Usage.GraphicsBuffer)]
     public struct VFXTextGlyph
     {
-        private const int ZERO_ASCII = '0';
-        private const int MINUS_ASCII = '-';
         private const int NO_ASCII = -1;
 
         public uint GlyphIndex;
@@ -32,24 +30,9 @@ namespace FireAlt.VFXForge.Data
         public static void BakeGlyphs(int2 asciiRange, ReadOnlySpan<float> glyphShifts, int number,
             NativeList<VFXTextGlyph> dataList)
         {
-            var prevAscii = NO_ASCII;
-            var shift = 0f;
-            var num = math.abs(number);
-
-            do
-            {
-                AddGlyph(asciiRange, glyphShifts, ref prevAscii, ref shift, ZERO_ASCII + num % 10, dataList);
-                num /= 10;
-            }
-            while (num > 0);
-
-            if (number < 0)
-            {
-                AddGlyph(asciiRange, glyphShifts, ref prevAscii, ref shift, MINUS_ASCII, dataList);
-            }
-
-            dataList.Reverse();
-            ShiftToCenter(dataList);
+            var text = new FixedString32Bytes();
+            text.Append(number);
+            BakeGlyphs(asciiRange, glyphShifts, text, dataList);
         }
 
         private static void AddGlyph(int2 asciiRange, ReadOnlySpan<float> glyphShifts, ref int prevAscii,
