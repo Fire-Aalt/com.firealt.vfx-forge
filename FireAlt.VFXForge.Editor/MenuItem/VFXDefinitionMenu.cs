@@ -3,6 +3,7 @@ using System.IO;
 using FireAlt.Core.Editor;
 using FireAlt.VFXForge.Data;
 using UnityEditor;
+using UnityEditor.VFX;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -32,6 +33,7 @@ namespace FireAlt.VFXForge.Editor
                 var definition = ScriptableObject.CreateInstance<VFXDefinition>();
                 
                 definition.visualEffectAsset = asset;
+                VFXForgeCullingFlags.SetAlwaysSimulate(asset);
                 
                 AssetDatabase.CreateAsset(definition, path);
                 AssetDatabase.ImportAsset(path);
@@ -67,6 +69,7 @@ namespace FireAlt.VFXForge.Editor
                 var definition = ScriptableObject.CreateInstance<VFXDecalDefinition>();
                 
                 definition.visualEffectAsset = asset;
+                VFXForgeCullingFlags.SetAlwaysSimulate(asset);
                 
                 AssetDatabase.CreateAsset(definition, path);
                 AssetDatabase.ImportAsset(path);

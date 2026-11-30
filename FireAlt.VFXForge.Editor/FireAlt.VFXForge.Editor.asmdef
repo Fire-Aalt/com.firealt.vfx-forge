@@ -14,7 +14,8 @@
         "FireAlt.Core",
         "FireAlt.Core.Editor",
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.VisualEffectGraph.Editor"
     ],
     "optionalUnityReferences": [],
     "includePlatforms": [

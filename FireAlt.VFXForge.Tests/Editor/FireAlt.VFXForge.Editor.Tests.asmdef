@@ -2,7 +2,9 @@
     "name": "FireAlt.VFXForge.Editor.Tests",
     "rootNamespace": "FireAlt.VFXForge.Tests",
     "references": [
-        "FireAlt.VFXForge"
+        "FireAlt.VFXForge",
+        "FireAlt.VFXForge.Data",
+        "Unity.VisualEffectGraph.Editor"
     ],
     "includePlatforms": [
         "Editor"

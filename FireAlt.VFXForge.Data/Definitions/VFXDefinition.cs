@@ -60,7 +60,32 @@ namespace FireAlt.VFXForge.Data
         
 #if UNITY_EDITOR
         public static event Action OnVFXDefinitionChanged = delegate { };
-        
+
+        private void OnEnable()
+        {
+            // The referenced VFX asset may still be importing while this definition loads.
+            UnityEditor.EditorApplication.delayCall += WarnIfCulledSimulation;
+        }
+
+        private void WarnIfCulledSimulation()
+        {
+            if (this == null || visualEffectAsset == null)
+            {
+                return;
+            }
+
+            using var serializedAsset = new UnityEditor.SerializedObject(visualEffectAsset);
+            var cullingFlags = serializedAsset.FindProperty("m_Infos.m_CullingFlags");
+            if (cullingFlags == null || cullingFlags.intValue == 0)
+            {
+                return;
+            }
+
+            Debug.LogWarning($"{name}: '{visualEffectAsset.name}' must use Culling Flags 'Always Recompute Bounds And Simulate'. " +
+                             "Otherwise the graph skips its first update after VFX Forge enables it, and the spawns of that frame are lost.",
+                this);
+        }
+
         private void OnValidate()
         {
             timeoutDuration = math.max(timeoutDuration, 0);

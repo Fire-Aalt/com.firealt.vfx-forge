@@ -4,6 +4,10 @@
 * Add `VFXTextGlyph`, `TextGlyphBaker`, and the `GlyphAtlas` asset for drawing fixed-cell glyph text in VFX Graph.
 * Add the TMP Glyph Baker window (FireAlt > TMP Glyph Baker), which bakes a TextMeshProUGUI font into a glyph atlas texture and `GlyphAtlas` asset. Available when `com.unity.ugui` is installed.
 
+### Changed
+* Set Culling Flags to "Always Recompute Bounds And Simulate" when creating VFX and decal definitions from VFX assets, and in the bundled templates, decal and demo graphs.
+* Warn when a `VFXDefinition` loads with a VFX asset that culls its simulation. Such a graph skips its first update after VFX Forge enables it, and the spawns of that frame are lost.
+
 ## [1.2.5] - 2026-08-10
 
 ### Fixed
